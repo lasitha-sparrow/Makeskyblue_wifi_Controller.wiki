@@ -51,4 +51,13 @@ MSB responds ~300mS later with the following data string
 * Regardless of whether function code is Read or Write, MSB responds ~150mS later with the following string:
 * [0xAA] [0xDA] [register] [16: data x1000] [0x00 0x00 0x00] [checksum]
 
+***
+the "request data" packet is as follows: [0xAA] [0x55] [0x00 0x00 0x00] [checksum] -> "Read Status"
+
+Without a proper "checksum", the MSB will not respond.  As the "checksum" is the simple sum of all the bytes AFTER the 0xAA "device ID" byte, the checksum for a read command will be 0x55.
+
+So a full "read" packet should be: [0xAA] [0x55] [0x00] [0x00] [0x00] [0x55]
+
+and the MSB should respond within 300mS
+
 copies from Sid Genetry Solar
