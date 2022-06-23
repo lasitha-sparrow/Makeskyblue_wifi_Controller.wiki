@@ -61,4 +61,5 @@ So a full "read" packet should be: [0xAA] [0x55] [0x00] [0x00] [0x00] [0x55]
 
 and the MSB should respond within 300mS
 
-copies from Sid Genetry Solar
+copied from Sid Genetry Solar
+special thanks goes to Amjed Nizam
